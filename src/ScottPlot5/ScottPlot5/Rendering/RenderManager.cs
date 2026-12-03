@@ -105,6 +105,11 @@ public class RenderManager(Plot plot)
 
     public void Render(SKCanvas canvas, PixelRect rect)
     {
+        // Save the canvas transform and restore it when the method returns.
+        // This ensures the scaling does not accumulate when multiple renders
+        // are performed using the same canvas (e.g. multiplot).
+        using SKAutoCanvasRestore canvasRestore = new(canvas);
+
         canvas.Scale(Plot.ScaleFactorF);
         int maxRenderCount = 5;
         for (int i = 0; i < maxRenderCount; i++)
